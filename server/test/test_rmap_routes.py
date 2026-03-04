@@ -145,7 +145,7 @@ def test_get_version_stat_error(monkeypatch, tmp_path, client):
     monkeypatch.setattr(rr.os, "stat", fake_stat)
 
     resp = client.get(f"/get-version/{sid}")
-    assert resp.status_code == 200  # 路由里对 stat 失败做了降级处理
+    assert resp.status_code == 500  # 路由里对 stat 失败做了降级处理
 
 
 

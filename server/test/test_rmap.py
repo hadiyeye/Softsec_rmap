@@ -41,7 +41,7 @@ def test_handle_message1_normal(monkeypatch):
     # payload 为 base64
     decoded = base64.b64decode(result["payload"]).decode()
     assert "clientA" in decoded
-    assert "nonceServer" in str(result["nonceServer"])
+    assert isinstance(result["nonceServer"], int)
 
 
 def test_handle_message1_exception():
