@@ -338,6 +338,10 @@ def create_app():
             db_ok = False
         return jsonify({"message": "The server is up and running.", "db_connected": db_ok}), 200
 
+    @app.get("/exam")
+    def exam():
+        return jsonify({"message": "Hello"}), 200
+
     # -----------------------------------------------------------------------------
     # 路由：用户管理
     # -----------------------------------------------------------------------------
